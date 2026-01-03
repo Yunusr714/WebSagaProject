@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questions - Academic ERP</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="brand-mark solid">A</div>
+      <div>
+        <h1>Academic ERP</h1>
+        <p>Questions Management</p>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a href="index.html" class="btn btn-outline">← Back to App</a>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <nav class="nav-list">
+        <a href="index.html#faculty" class="nav-item"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="courses.html" class="nav-item"><i data-lucide="book-open"></i><span>Courses</span></a>
+        <a href="questions.html" class="nav-item active"><i data-lucide="clipboard-list"></i><span>Questions</span></a>
+        <a href="qp.html" class="nav-item"><i data-lucide="file-text"></i><span>Generator</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="index.html" class="btn btn-ghost w-full">Back to App</a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="page active admin-subpage questions-page">
+        <header class="page-header">
+          <div>
+            <h2>Questions</h2>
+            <p>Manage the question bank and course-level questions. Stored in <code>erp_questionBank</code> and <code>erp_courseQuestions</code>.</p>
+          </div>
+          <div style="display:flex;gap:0.5rem;"><button class="btn btn-primary" id="q-reset">Reset</button></div>
+        </header>
+
+        <div class="card">
+          <h3>Question Bank</h3>
+          <div style="margin-top:0.5rem;">
+            <div id="questions-list"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <h3>Add Question</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-top:0.6rem;">
+            <textarea id="q-text" placeholder="Question text..."></textarea>
+            <div>
+              <div class="form-field"><label>CO</label><input id="q-co" type="text" /></div>
+              <div class="form-field"><label>Bloom</label><select id="q-bloom"><option>Remember</option><option>Understand</option><option>Apply</option><option>Analyze</option><option>Create</option></select></div>
+              <div class="form-field"><label>Difficulty</label><select id="q-diff"><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+              <div class="form-field"><label>Marks</label><input id="q-marks" type="number" /></div>
+            </div>
+          </div>
+          <div style="margin-top:0.6rem;display:flex;justify-content:flex-end;"><button class="btn btn-primary" id="q-add">Add Question</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./js/questions.js"></script>
+</body>
+</html>

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GMRIT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Login View -->
+    <div id="login-view" class="view view-login">
+      <div class="login-layout">
+        <div class="login-hero">
+          <div class="brand">
+            <div class="brand-mark">
+              <i data-lucide="graduation-cap"></i>
+            </div>
+            <div>
+              <h1>GMRIT</h1>
+              <p>Question Paper Management System</p>
+            </div>
+          </div>
+          <div class="login-hero-copy">
+            <h2>Streamline Your Academic<br/>Question Paper Generation</h2>
+            <p>A comprehensive solution for managing academic programs, courses, and automated question paper generation.</p>
+          </div>
+          <div class="login-footer">© 2025 Academic ERP. All rights reserved.</div>
+        </div>
+        <div class="login-form-wrap" id="login-form-wrap">
+          <div class="mobile-brand">
+            <div class="mobile-mark"><i data-lucide="graduation-cap"></i></div>
+            <h1>Academic ERP</h1>
+          </div>
+          <div class="login-heading">
+            <h2 id="login-heading-title">Welcome back, Administrator</h2>
+            <p id="login-heading-subtitle">Sign in to manage programs, courses, and question papers</p>
+          </div>
+          <div class="tabs" data-tabs="login-role">
+            <div class="tabs-list">
+              <button class="tabs-trigger is-active" data-value="admin">Administrator</button>
+              <button class="tabs-trigger" data-value="faculty">Faculty</button>
+            </div>
+          </div>
+          <form id="login-form" class="form" novalidate>
+            <div id="login-error" class="alert alert-error" hidden>
+              <i data-lucide="alert-circle"></i>
+              <span id="login-error-text"></span>
+            </div>
+            <div class="form-field">
+              <label for="login-email">Email</label>
+              <div class="input-icon">
+                <i data-lucide="mail"></i>
+                <input id="login-email" name="email" type="email" placeholder="admin@erp.edu" required />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="login-password">Password</label>
+              <div class="input-icon">
+                <i data-lucide="lock"></i>
+                <input id="login-password" name="password" type="password" placeholder="••••••••" required />
+              </div>
+            </div>
+
+            <!-- Extra fields for Faculty (Name, Emp ID, Phone, Branch) -->
+            <div id="login-extra" hidden>
+              <div class="grid-2">
+                <div class="form-field"><label for="login-name">Full Name</label><input id="login-name" type="text" placeholder="Dr. Jane Doe" /></div>
+                <div class="form-field"><label for="login-emp">Employee ID</label><input id="login-emp" type="text" placeholder="FAC123" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="form-field"><label for="login-phone">Phone</label><input id="login-phone" type="text" placeholder="+1 234-567-890" /></div>
+                <div class="form-field"><label for="login-branch">Branch</label><select id="login-branch"><option value="">Select Branch</option><option value="CSE">Computer Science</option><option value="ECE">Electronics</option><option value="ME">Mechanical</option><option value="CE">Civil</option></select></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full" id="login-submit">Sign in</button>
+            <p class="login-hint">Demo credentials: <span id="login-hint-role">admin</span>@erp.edu / password123</p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- App Shell -->
+    <div id="app-shell" class="view" hidden>
+      <header class="navbar">
+        <div class="nav-left">
+          <div class="brand-mark solid">A</div>
+          <div>
+            <h1>Academic ERP</h1>
+            <p>Question Paper Management</p>
+          </div>
+        </div>
+        <div class="nav-right">
+          <button class="btn btn-ghost icon" id="theme-toggle" aria-label="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <button class="btn btn-ghost icon badge-dot" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+          </button>
+          <div class="dropdown" id="user-menu">
+            <button class="btn btn-ghost user-trigger">
+              <span class="avatar"><i data-lucide="user"></i></span>
+              <span class="user-meta">
+                <span id="user-name">User</span>
+                <small id="user-role">role</small>
+              </span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="dropdown-menu">
+              <div class="dropdown-header">
+                <p class="name" id="dropdown-user-name">User</p>
+                <p class="email" id="dropdown-user-email">user@erp.edu</p>
+              </div>
+              <button class="dropdown-item" id="open-profile"><i data-lucide="user"></i>Profile</button>
+              <button class="dropdown-item"><i data-lucide="settings"></i>Settings</button>
+              <div class="dropdown-sep"></div>
+              <button class="dropdown-item text-destructive" id="logout-btn"><i data-lucide="log-out"></i>Logout</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-body">
+        <aside class="sidebar">
+          <nav id="sidebar-nav" class="nav-list"></nav>
+          <div class="sidebar-footer">
+            <button class="btn btn-ghost w-full" id="sidebar-toggle"><i data-lucide="chevron-left"></i><span>Collapse</span></button>
+          </div>
+        </aside>
+
+        <main class="content">
+          <!-- Admin Dashboard -->
+          <section class="page" data-route="admin">
+            <header class="page-header">
+              <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back! Here's an overview of your academic system.</p>
+              </div>
+            </header>
+            <div id="admin-kpis" class="kpi-grid"></div>
+            <div class="card" id="quick-actions-card">
+              <h3>Quick Actions</h3>
+              <div class="actions-grid" id="quick-actions"></div>
+            </div>
+            <div class="chart-grid">
+              <div class="card" id="program-chart"></div>
+              <div class="card" id="course-chart"></div>
+            </div>
+            <div class="card" id="trend-chart"></div>
+          </section>
+
+          <!-- Programs -->
+          <section class="page" data-route="admin/programs">
+            <header class="page-header">
+              <div>
+                <h2>Programs</h2>
+                <p>Manage academic programs and their configurations.</p>
+              </div>
+              <button class="btn btn-primary" id="add-program-btn"><i data-lucide="plus"></i>Add Program</button>
+            </header>
+            <div class="table-wrap">
+              <div class="table-toolbar">
+                <div class="search">
+                  <i data-lucide="search"></i>
+                  <input type="text" id="program-search" placeholder="Search..." />
+                </div>
+                <button class="btn btn-outline"><i data-lucide="filter"></i>Filters</button>
+              </div>
+              <div class="table" id="program-table"></div>
+              <div class="pagination" id="program-pagination"></div>
+            </div>
+          </section>
+
+          <!-- Regulations -->
+          <section class="page" data-route="admin/regulations">
+            <header class="page-header">
+              <div>
+                <h2>Regulations</h2>
+                <p>Manage academic regulations (e.g., R20, AR23).</p>
+              </div>
+              <button class="btn btn-primary" id="add-reg-btn"><i data-lucide="plus"></i>Add Regulation</button>
+            </header>
+            <div class="table-wrap">
+              <div class="table" id="reg-table"></div>
+            </div>
+          </section>
+
+          <!-- Courses -->
+          <section class="page" data-route="admin/courses">
+            <header class="page-header">
+              <div>
+                <h2>Courses</h2>
+                <p>Manage courses across all programs and branches.</p>
+              </div>
+              <button class="btn btn-primary" id="add-course-btn"><i data-lucide="plus"></i>Add Course</button>
+            </header>
+            <div class="table-wrap">
+              <div class="table-toolbar">
+                <div class="search">
+                  <i data-lucide="search"></i>
+                  <input type="text" id="course-search" placeholder="Search..." />
+                </div>
+                <button class="btn btn-outline"><i data-lucide="filter"></i>Filters</button>
+              </div>
+              <div class="table" id="course-table"></div>
+              <div class="pagination" id="course-pagination"></div>
+            </div>
+          </section>
+
+          <!-- Faculty -->
+          <section class="page" data-route="admin/faculty">
+            <header class="page-header">
+              <div>
+                <h2>Faculty</h2>
+                <p>Manage faculty members and their course assignments.</p>
+              </div>
+              <button class="btn btn-primary" id="add-faculty-btn"><i data-lucide="plus"></i>Add Faculty</button>
+            </header>
+            <div class="table-wrap">
+              <div class="table-toolbar">
+                <div class="search">
+                  <i data-lucide="search"></i>
+                  <input type="text" id="faculty-search" placeholder="Search..." />
+                </div>
+                <button class="btn btn-outline"><i data-lucide="filter"></i>Filters</button>
+              </div>
+              <div class="table" id="faculty-table"></div>
+              <div class="pagination" id="faculty-pagination"></div>
+            </div>
+          </section>
+
+          <!-- Question Papers -->
+          <section class="page" data-route="admin/question-papers" id="question-paper-page">
+            <header class="page-header">
+              <div>
+                <h2>Question Paper Generation</h2>
+                <p>Generate and manage question papers with automated selection.</p>
+              </div>
+              <div style="display:flex;gap:0.5rem;">
+                <button class="btn btn-outline" id="qp-open-saved"><i data-lucide="archive"></i>Saved Papers</button>
+              </div>
+            </header>
+            <div class="qp-grid">
+              <div class="qp-left">
+                <div class="card">
+                  <h3>Paper Configuration</h3>
+                  <label>Program</label>
+                  <div class="select"><select id="qp-program"><option value="">Select Program</option></select></div>
+                  <label>Branch</label>
+                  <div class="select"><select id="qp-branch"><option value="">Select Branch</option></select></div>
+                  <label>Course</label>
+                  <div class="select"><select id="qp-course"><option value="">Select Course</option></select></div>
+                  <div class="grid-2">
+                    <div>
+                      <label class="muted">Regulation</label>
+                      <div class="select"><select id="qp-reg"><option value="">Select Regulation</option></select></div>
+                    </div>
+                    <div>
+                      <label class="muted">Assessment</label>
+                      <div class="select"><select id="qp-assess"><option value="MID">MID</option><option value="FINAL">FINAL</option></select></div>
+                    </div>
+                  </div>
+                  <div class="grid-2">
+                    <div>
+                      <label class="muted">Year/Sem</label>
+                      <div class="pill" id="qp-year-sem">Y- / S-</div>
+                    </div>
+                    <div>
+                      <label class="muted">Academic Year</label>
+                      <div class="pill" id="qp-academic-year">2024-2025</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:0.5rem;margin-top:0.6rem;"><button class="btn btn-primary w-full" id="qp-generate"><i data-lucide="shuffle"></i>Generate Random Paper</button><button class="btn btn-outline" id="qp-save" disabled><i data-lucide="download"></i>Save Paper</button></div>
+                </div>
+
+                <div class="card">
+                  <div class="card-header">
+                    <h3>Question Bank</h3>
+                    <button class="btn btn-outline btn-sm" id="qp-add-selected" disabled><i data-lucide="plus"></i>Add Selected</button>
+                  </div>
+                  <div class="question-bank" id="question-bank"></div>
+                </div>
+              </div>
+              <div class="qp-right">
+                <div class="card" id="qp-paper"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Faculty Dashboard -->
+          <section class="page" data-route="faculty">
+            <header class="page-header">
+              <div>
+                <h2 id="faculty-welcome">Welcome</h2>
+                <p>Manage your courses and generate question papers.</p>
+              </div>
+            </header>
+            <div id="faculty-kpis" class="kpi-grid"></div>
+            <div>
+              <h3 class="section-title">My Courses</h3>
+              <div id="faculty-course-cards" class="card-grid"></div>
+            </div>
+          </section>
+
+          <!-- My Courses -->
+          <section class="page" data-route="faculty/courses">
+            <header class="page-header">
+              <div>
+                <h2>My Courses</h2>
+                <p>Manage course outcomes and questions.</p>
+              </div>
+            <div style="display:flex;align-items:center;gap:0.6rem;">
+              <div class="select">
+                <select id="mc-course-select"></select>
+              </div>
+            </div>
+          </header>
+            <div class="card course-hero" id="mc-course-hero"></div>
+
+            <div class="tabs" data-tabs="mc-tabs">
+              <div class="tabs-list">
+                <button class="tabs-trigger is-active" data-value="outcomes"><i data-lucide="target"></i>Course Outcomes</button>
+                <button class="tabs-trigger" data-value="questions"><i data-lucide="brain"></i>Questions</button>
+                <button class="tabs-trigger" data-value="analytics"><i data-lucide="bar-chart-3"></i>Analytics</button>
+              </div>
+            </div>
+
+            <div class="tab-content" data-tab="outcomes">
+              <div class="card" id="mc-outcomes"></div>
+            </div>
+            <div class="tab-content" data-tab="questions" hidden>
+              <div class="actions-row">
+                <button class="btn btn-primary" id="mc-add-question"><i data-lucide="plus"></i>Add Question</button>
+                <button class="btn btn-outline"><i data-lucide="upload"></i>Bulk Upload</button>
+              </div>
+              <div class="card" id="mc-questions"></div>
+            </div>
+            <div class="tab-content" data-tab="analytics" hidden>
+              <div class="analytics-grid" id="mc-analytics"></div>
+            </div>
+          </section>
+
+          <!-- Faculty Questions -->
+          <section class="page" data-route="faculty/questions">
+            <header class="page-header">
+              <div>
+                <h2>Questions</h2>
+                <p>View and reuse questions from the bank.</p>
+              </div>
+            </header>
+            <div class="card" id="faculty-questions-card">
+              <h3>Question Bank</h3>
+              <div id="faculty-questions-list" class="question-bank"></div>
+            </div>
+          </section>
+
+          <!-- Faculty Generate -->
+          <section class="page" data-route="faculty/generate">
+            <header class="page-header">
+              <div>
+                <h2>Generate Paper</h2>
+                <p>Pick a course and quickly build a paper from your questions.</p>
+              </div>
+            </header>
+            <div class="qp-grid">
+              <div class="qp-left">
+                <div class="card">
+                  <h3>Configuration</h3>
+                  <label>Course</label>
+                  <div class="select"><select id="fg-course"></select></div>
+                  <div style="display:flex;gap:0.5rem;margin-top:0.6rem;"><button class="btn btn-primary w-full" id="fg-generate"><i data-lucide="shuffle"></i>Generate</button><button class="btn btn-outline" id="fg-clear"><i data-lucide="x"></i>Clear</button></div>
+                </div>
+                <div class="card">
+                  <div class="card-header"><h3>Question Bank</h3></div>
+                  <div id="fg-bank" class="question-bank"></div>
+                </div>
+              </div>
+              <div class="qp-right">
+                <div class="card" id="fg-paper"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Not Found -->
+          <section class="page" data-route="not-found">
+            <div class="not-found">
+              <h1>404</h1>
+              <p>Oops! Page not found</p>
+              <a href="#" class="link" data-nav="login">Return to Home</a>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay Modals -->
+  <div class="modal" id="program-modal" hidden>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="program-modal-title">Add New Program</h3>
+        <button class="btn btn-ghost icon" data-close="program-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field"><label>Program Code</label><input type="text" id="program-code" /></div>
+        <div class="form-field"><label>Program Name</label><input type="text" id="program-name" /></div>
+        <div class="form-field"><label>Duration</label><input type="text" id="program-duration" /></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close="program-modal">Cancel</button>
+        <button class="btn btn-primary" id="program-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Branches Modal -->
+  <div class="modal" id="branches-modal" hidden>
+    <div class="modal-content wide">
+      <div class="modal-header">
+        <h3 id="branches-modal-title">Manage Branches</h3>
+        <button class="btn btn-ghost icon" data-close="branches-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div id="branches-for-program" style="margin-bottom:0.5rem;color:hsl(var(--muted-foreground));font-weight:600;"></div>
+        <div id="branches-list" style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:0.75rem;max-height:320px;overflow:auto;"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+          <input type="text" id="branch-code" placeholder="Branch Code (e.g., CSE)" />
+          <input type="text" id="branch-name" placeholder="Branch Name (e.g., Computer Science)" />
+        </div>
+        <div style="margin-top:0.6rem;display:flex;justify-content:flex-end;"><button class="btn btn-primary" id="branch-add">Add Branch</button></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close="branches-modal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Regulation Modal -->
+  <div class="modal" id="reg-modal" hidden>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="reg-modal-title">Add Regulation</h3>
+        <button class="btn btn-ghost icon" data-close="reg-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field"><label>Code (e.g., R20)</label><input type="text" id="reg-code" /></div>
+        <div class="form-field"><label>Description</label><input type="text" id="reg-desc" /></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close="reg-modal">Cancel</button>
+        <button class="btn btn-primary" id="reg-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plugin Modal (Bloom / Difficulty / Units) -->
+  <div class="modal" id="plugin-modal" hidden>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="plugin-modal-title">Manage Plugins</h3>
+        <button class="btn btn-ghost icon" data-close="plugin-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem;">
+          <button class="btn btn-outline btn-sm" data-plugin="bloom">Bloom's Levels</button>
+          <button class="btn btn-outline btn-sm" data-plugin="difficulty">Difficulty</button>
+          <button class="btn btn-outline btn-sm" data-plugin="units">Units</button>
+        </div>
+        <div id="plugin-list" style="display:flex;flex-direction:column;gap:0.5rem;max-height:260px;overflow:auto;"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:0.6rem;"><input type="text" id="plugin-key" placeholder="Code"/><input type="text" id="plugin-val" placeholder="Label"/></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:0.5rem;"><button class="btn btn-primary" id="plugin-add">Add</button></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close="plugin-modal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Papers Modal -->
+  <div class="modal" id="saved-papers-modal" hidden>
+    <div class="modal-content wide">
+      <div class="modal-header">
+        <h3>Saved Question Papers</h3>
+        <button class="btn btn-ghost icon" data-close="saved-papers-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="saved-papers-list"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="course-modal" hidden>
+    <div class="modal-content wide">
+      <div class="modal-header">
+        <h3 id="course-modal-title">Add New Course</h3>
+        <button class="btn btn-ghost icon" data-close="course-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="stepper" id="course-steps"></div>
+      <div class="modal-body" id="course-step-content"></div>
+      <div class="modal-footer" id="course-step-actions"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="faculty-modal" hidden>
+    <div class="modal-content wide">
+      <div class="modal-header">
+        <h3 id="faculty-modal-title">Add New Faculty</h3>
+        <button class="btn btn-ghost icon" data-close="faculty-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="grid-2">
+          <div class="form-field"><label>Employee ID</label><input type="text" id="faculty-employee" /></div>
+          <div class="form-field"><label>Full Name</label><input type="text" id="faculty-name" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="form-field"><label>Email</label><input type="email" id="faculty-email" /></div>
+          <div class="form-field"><label>Phone</label><input type="text" id="faculty-phone" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="form-field"><label>Department</label><input type="text" id="faculty-dept" /></div>
+          <div class="form-field"><label>Designation</label><input type="text" id="faculty-desig" /></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close="faculty-modal">Cancel</button>
+        <button class="btn btn-primary" id="faculty-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="question-preview" hidden>
+    <div class="modal-content wide">
+      <div class="modal-header">
+        <h3>Question Paper Preview</h3>
+        <button class="btn btn-ghost icon" data-close="question-preview"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="question-preview-body"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="mc-question-modal" hidden>
+    <div class="modal-content wide">
+      <div class="modal-header">
+        <h3>Add New Question</h3>
+        <button class="btn btn-ghost icon" data-close="mc-question-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field"><label>Question Text</label><textarea id="mc-question-text" rows="4"></textarea></div>
+        <div class="grid-2">
+          <div class="form-field"><label>Course Outcome</label><select id="mc-question-co"></select></div>
+          <div class="form-field"><label>Bloom's Level</label><select id="mc-question-bloom"></select></div>
+        </div>
+        <div class="grid-2">
+          <div class="form-field"><label>Difficulty</label><select id="mc-question-difficulty"></select></div>
+          <div class="form-field"><label>Marks</label><select id="mc-question-marks"></select></div>
+        </div>
+        <div class="upload-zone">
+          <i data-lucide="upload"></i>
+          <p>Click to upload or drag and drop</p>
+          <small>PNG, JPG up to 5MB</small>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close="mc-question-modal">Cancel</button>
+        <button class="btn btn-primary" id="mc-question-save">Save Question</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>

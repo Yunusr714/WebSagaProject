@@ -1,0 +1,7 @@
+/* Page-specific tweaks for standalone admin/faculty pages */
+.admin-subpage h2 { margin: 0; }
+.admin-subpage .table-wrap { max-height: 420px; overflow:auto; }
+.questions-page textarea { min-height: 120px; }
+.questions-page .list-item p { margin: 0.25rem 0 0; }
+.qp-page .qp-left { }
+.courses-page .table .highlight { border-left: 6px solid hsla(var(--primary),0.12); }

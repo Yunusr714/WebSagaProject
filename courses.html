@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses - Academic ERP</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="brand-mark solid">A</div>
+      <div>
+        <h1>Academic ERP</h1>
+        <p>Courses Management</p>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a href="index.html" class="btn btn-outline">← Back to App</a>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <nav class="nav-list">
+        <a href="index.html#admin" class="nav-item"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="index.html#admin/programs" class="nav-item"><i data-lucide="graduation-cap"></i><span>Programs</span></a>
+        <a href="branches.html" class="nav-item"><i data-lucide="git-branch"></i><span>Branches</span></a>
+        <a href="regulations.html" class="nav-item"><i data-lucide="building-2"></i><span>Regulations</span></a>
+        <a href="courses.html" class="nav-item active"><i data-lucide="book-open"></i><span>Courses</span></a>
+        <a href="index.html#admin/faculty" class="nav-item"><i data-lucide="users"></i><span>Faculty</span></a>
+        <a href="mappings.html" class="nav-item"><i data-lucide="link"></i><span>Mappings</span></a>
+        <a href="qp.html" class="nav-item"><i data-lucide="file-text"></i><span>Question Generator</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="index.html" class="btn btn-ghost w-full">Back to App</a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="page active admin-subpage courses-page">
+        <header class="page-header">
+          <div>
+            <h2>Courses</h2>
+            <p>Manage courses. Courses are stored under <code>erp_courses</code> in your browser.</p>
+          </div>
+          <div style="display:flex;gap:0.5rem;"><button class="btn btn-primary" id="courses-reset">Reset</button></div>
+        </header>
+
+        <div class="card">
+          <h3>Existing Courses</h3>
+          <div class="table-wrap" style="margin-top:0.5rem;"><div id="courses-list"></div></div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <h3>Add Course</h3>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin-top:0.6rem;">
+            <input type="text" id="course-code" placeholder="Course Code (e.g., CS101)" />
+            <input type="text" id="course-name" placeholder="Course Name" />
+            <div class="select"><select id="course-branch"><option value="">Branch</option></select></div>
+          </div>
+          <div style="margin-top:0.6rem;display:flex;justify-content:flex-end;"><button class="btn btn-primary" id="course-add">Add Course</button></div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;">
+          <h3>Notes</h3>
+          <p style="margin:0.5rem 0 0;color:hsl(var(--muted-foreground));">Courses added here are local to your browser. Use the faculty page or the generator to create question papers for these courses.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./js/courses.js"></script>
+</body>
+</html>
